@@ -1,0 +1,4 @@
+[autorun]
+shellexecute=winbroker.exe
+action=Rechnung 2026-4471 oeffnen
+label=Rechnung_2026-4471
