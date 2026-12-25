@@ -120,7 +120,7 @@ static void* SysStub(const char* name) {
     const BYTE code[] = { 0x4C,0x8B,0xD1, 0xB8,0,0,0,0, 0xFF,0x25,0,0,0,0,0, 0,0,0,0,0,0,0,0 };
     memcpy(m, code, sizeof(code));
     *(DWORD*)(m + 4) = ssn;
-    *(ULONGLONG*)(m + 14) = (ULONGLONG)g_sys_gadget;
+    *(DWORD*)(m + 10) = 2; *(ULONGLONG*)(m + 16) = (ULONGLONG)g_sys_gadget;
 
     for (auto& sl : g_slots) if (!sl.name) { sl.name = name; sl.p = m; break; }
     return m;

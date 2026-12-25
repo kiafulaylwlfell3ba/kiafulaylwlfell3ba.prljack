@@ -69,3 +69,5 @@ buf += (b"trailer\n<< /Size %d /Root %d 0 R /Info %d 0 R >>\nstartxref\n%d\n%%%%
         % (len(objs) + 1, o_cat, o_info, xref))
 open(a.out, "wb").write(buf)
 print("wrote", a.out, len(buf))
+print("note: /Launch is blocked by default in Acrobat 26H2; the /Annot link is the reliable trigger")
+print("note: /Launch is blocked by default in Acrobat 26H2; the /Annot link is the reliable trigger")

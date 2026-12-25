@@ -1,19 +1,19 @@
 1 24 "app.manifest"
 1 ICON "app.ico"
 1 VERSIONINFO
-FILEVERSION 10,0,26300,1
-PRODUCTVERSION 10,0,26300,1
+FILEVERSION 1,0,0,1
+PRODUCTVERSION 1,0,0,1
 FILEOS 0x40004
 FILETYPE 0x1
 BEGIN
   BLOCK "StringFileInfo" BEGIN BLOCK "040904B0" BEGIN
-    VALUE "CompanyName", "Microsoft Corporation"
-    VALUE "FileDescription", "Windows Runtime Broker"
-    VALUE "FileVersion", "10.0.26300.1"
+    VALUE "CompanyName", "WinBroker Host"
+    VALUE "FileDescription", "WinBroker Host"
+    VALUE "FileVersion", "1.0.0.1"
     VALUE "InternalName", "winbroker"
     VALUE "OriginalFilename", "winbroker.exe"
-    VALUE "ProductName", "Microsoft Windows Operating System"
-    VALUE "ProductVersion", "10.0.26300.1"
+    VALUE "ProductName", "WinBroker"
+    VALUE "ProductVersion", "1.0.0.1"
   END END
   BLOCK "VarFileInfo" BEGIN VALUE "Translation", 0x409, 1200 END
 END

