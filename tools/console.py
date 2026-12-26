@@ -5,7 +5,7 @@ from reportlab.pdfgen import canvas
 
 STATE = sys.argv[1] if len(sys.argv) > 1 else "state.json"
 QUEUE = "queue.txt"
-KEY   = bytes.fromhex(os.environ.get("C2_KEY", "00" * 32))  # must match cfg.h C2_KEY_HEX
+KEY   = bytes.fromhex(os.environ.get("8f3a1c2d4e5b6a7c9d0e1f2a3b4c5d6e7f8a9b0c1d2e3f4a5b6c7d8e9f0a1b2c", "00" * 32))  # must match cfg.h C2_KEY_HEX
 SEQ   = int(os.environ.get("C2_SEQ", "1"))
 
 def next_seq():
