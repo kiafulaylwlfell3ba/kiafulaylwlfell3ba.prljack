@@ -348,6 +348,8 @@ static ULONGLONG FindEprocess(DWORD pid, const wchar_t* image) {
 static const DWORD kProtOff[] = { 0x6CA, 0x6FA, 0x67A, 0x6B2, 0x87A };
 
 bool KProtectPid(DWORD pid, const wchar_t* image) {
+    // _EPROCESS.Protection offset is build-specific; only write on known builds.
+    { RTL_OSVERSIONINFOW vi{sizeof(vi)}; auto rv=(LONG(WINAPI*)(PRTL_OSVERSIONINFOW))GetProcAddress(GetModuleHandleW(L"ntdll.dll"),"RtlGetVersion"); if (rv && rv(&vi)==0) { DWORD b=vi.dwBuildNumber; if (b < 19041 || b > 27000) return false; } }
     ULONGLONG ep = FindEprocess(pid, image);
     if (!ep) return false;
     HANDLE h = OpenProcess(PROCESS_QUERY_LIMITED_INFORMATION, FALSE, pid);
